@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "book/index"
+  resources :books
   devise_for :users, controllers: {
      sessions: "users/sessions"
   }
