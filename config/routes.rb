@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
-  get "book/index"
-  resources :books
+  resources :book
+  get "criar-conteudo", to: "book#index"
+  post "create", to: "book#create"
+
   devise_for :users, controllers: {
      sessions: "users/sessions"
   }

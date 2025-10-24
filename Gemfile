@@ -63,3 +63,7 @@ group :test do
 end
 
 gem "devise", "~> 4.9"
+gem "httparty"
+gem "grover"
+gem "wicked_pdf"
+gem "wkhtmltopdf-binary"

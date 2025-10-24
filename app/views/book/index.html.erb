@@ -1,2 +1,32 @@
-<h1>Book#index</h1>
-<p>Find me in app/views/book/index.html.erb</p>
+<%= render "layouts/header"%>
+<div class="flex justify-center items-center flex-col h-screen">
+  <div class="card w-2/5 p-5 shadow-xl border border-slate-300">
+    <%= form_with model: @book, url: create_path do |f| %>
+    <% if @book.errors.any? %>
+        <div style="color: red;">
+          <h2><%= pluralize(@book.errors.count, "erro") %> encontrado:</h2>
+          <ul>
+            <% @book.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    <div class="field flex flex-col mt-5">
+      <%= f.label :title, "Titulo do ebook", class: "font-bold text-2xl"%>
+      <%= f.text_field :title, class:"input w-full rounded-lg focus:ring-blue-500 focus:outline-none focus:border-2 focus:border-blue-500" %>
+    </div>
+    <div class="field flex flex-col mt-5"> 
+        <%= f.label :title, "Area", class: "font-bold text-2xl"%>
+        <%= f.text_field :area, class:"input w-full rounded-lg focus:ring-blue-500 focus:outline-none focus:border-2 focus:border-blue-500" %>
+    </div>
+    <div class="field flex flex-col mt-5"> 
+        <%= f.label :title, "Tema", class: "font-bold text-2xl"%>
+        <%= f.text_field :content, class:"input w-full rounded-lg focus:ring-blue-500 focus:outline-none focus:border-2 focus:border-blue-500" %>
+    </div>
+    <div class="field flex flex-col mt-5"> 
+        <%= f.submit "Criar ebook", class:"btn bg-blue-500 text-white" %>
+    </div>
+    <% end %>
+  </div>
+</div>
