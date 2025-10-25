@@ -6,20 +6,22 @@
     <!-- head -->
     <thead>
       <tr>
-        <th></th>
         <th>Titulo do livro</th>
         <th>Data de criação</th>
         <th>Editar</th>
       </tr>
     </thead>
+
     <tbody>
+      <% @book.each do |book| %>
       <!-- row 1 -->
       <tr>
-        <th>1</th>
-        <td>Livro de medicina</td>
-        <td>12/06/25</td>
-        <td><a>Download</a>/<a>Editar</a></td>
+        <td><%= book.title %></td>
+        <td><%= book.created_at %></td>
+        <td><%= link_to "Download PDF", "#{book.url_pdf}", download: true %></td>
       </tr>
+
+      <%end%>
       <!-- row 2 -->
      
     </tbody>
